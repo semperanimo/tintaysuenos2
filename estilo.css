@@ -1,0 +1,156 @@
+/* Tinta y Sueños 2 · Ink & Dreams 2 — páginas de soporte y privacidad.
+   Diseño: una hoja de cuaderno (renglones azules, margen rojo), títulos con la fuente pixel del juego,
+   texto con una fuente de sistema legible. */
+
+@font-face {
+  font-family: "Comando Titulo";
+  src: url("fonts/ComandoCuadernoTitulo.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Comando";
+  src: url("fonts/ComandoCuaderno.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --paper: #f6f3e8;
+  --line: #c9d8ef;
+  --margin: #e08a80;
+  --ink: #221e48;
+  --muted: #4d4a6e;
+  --red: #c8372d;
+  --gold: #f1c04a;
+  --card: #fffdf6;
+  --title: "Comando Titulo", "Courier New", monospace;
+  --pixel: "Comando", "Courier New", monospace;
+  --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, transparent 54px, var(--margin) 54px, var(--margin) 56px, transparent 56px),
+    repeating-linear-gradient(180deg, transparent 0, transparent 27px, var(--line) 27px, var(--line) 28px);
+  color: var(--ink);
+  font: 17px/1.6 var(--body);
+  padding-left: max(72px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+
+.page { max-width: 760px; margin: 0 auto; }
+
+header.top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+header.top img {
+  width: 92px;
+  height: 92px;
+  border-radius: 21px;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 rgba(34, 30, 72, 0.25);
+}
+header.top .names { flex: 1; min-width: 220px; }
+
+h1, h2, h3 { font-family: var(--title); font-weight: normal; letter-spacing: 0.02em; text-wrap: balance; }
+h1 { color: var(--red); font-size: 2.1rem; line-height: 1.1; margin: 0; }
+.subtitle { font-family: var(--pixel); color: var(--ink); font-size: 1.05rem; margin: 4px 0 0; }
+h2 { font-size: 1.45rem; margin: 2.2rem 0 0.6rem; color: var(--ink); }
+h3 { font-size: 1.05rem; margin: 1.4rem 0 0.3rem; color: var(--red); }
+
+p, li { max-width: 65ch; }
+a { color: #2f56b8; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.lang {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.lang button {
+  font-family: var(--pixel);
+  font-size: 0.95rem;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: var(--gold); }
+
+nav.links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 18px 0 0;
+  font-family: var(--pixel);
+}
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 14px 18px;
+  box-shadow: 4px 4px 0 rgba(34, 30, 72, 0.18);
+  margin: 1rem 0;
+}
+.card > :first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+.card.contact { border-color: var(--red); }
+.email {
+  font-family: var(--pixel);
+  font-size: 1.1rem;
+  user-select: all;
+  word-break: break-all;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 20px;
+  align-items: center;
+}
+.hero img { width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 10px; }
+@media (max-width: 620px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero img { max-width: 260px; }
+}
+
+details {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin: 10px 0;
+}
+summary { cursor: pointer; font-weight: 600; }
+details[open] summary { margin-bottom: 6px; }
+
+footer {
+  margin-top: 3rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* idioma: se muestra solo el elegido (sin JavaScript se ve en español) */
+html[data-lang="es"] [data-l="en"],
+html[data-lang="en"] [data-l="es"] { display: none !important; }
+
+@media (max-width: 480px) {
+  body {
+    background-image: repeating-linear-gradient(180deg, transparent 0, transparent 27px, var(--line) 27px, var(--line) 28px);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1 { font-size: 1.7rem; }
+}
